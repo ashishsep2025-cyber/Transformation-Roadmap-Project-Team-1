@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Retail Omnichannel Transformation Toolkit</title>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5a6573;
+    --line: #dde2e8;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #0b5cad;
+    --accent-soft: #e8f1fb;
+    --crawl: #2e7d4f;
+    --walk: #b7791f;
+    --run: #b03a2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+
+  /* Top navigation */
+  .site-nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink);
+  }
+  .site-nav .inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #fff; font-weight: 700; padding: 14px 0; text-decoration: none; letter-spacing: .2px; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+  .site-nav ul a {
+    display: block; padding: 14px 14px; color: #c9d3de; text-decoration: none; font-size: 15px;
+    border-bottom: 3px solid transparent;
+  }
+  .site-nav ul a:hover { color: #fff; }
+  .site-nav ul a[aria-current="page"] { color: #fff; border-bottom-color: #6fb1f2; }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #0b3d73 0%, #0b5cad 100%);
+    color: #fff;
+  }
+  header.hero .inner { max-width: 1100px; margin: 0 auto; padding: 56px 24px 48px; }
+  header.hero h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; }
+  header.hero p { margin: 0; max-width: 760px; font-size: 18px; color: #dbe8f6; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+  section { margin-top: 48px; }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  .section-lead { color: var(--muted); margin: 0 0 22px; }
+
+  /* Quick reference */
+  .quick {
+    margin-top: -28px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .qcard {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 2px 8px rgba(16, 24, 40, .06);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .qcard:hover, .qcard:focus-visible {
+    transform: translateY(-2px); border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(16, 24, 40, .10);
+  }
+  .qcard .tag {
+    align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
+    background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .qcard h3 { margin: 0 0 8px; font-size: 19px; }
+  .qcard p { margin: 0 0 14px; color: var(--muted); font-size: 15px; flex: 1; }
+  .qcard .go { font-weight: 600; color: var(--accent); font-size: 15px; }
+  .qcard code { font-size: 13px; color: var(--muted); }
+
+  /* Audience */
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px;
+  }
+  .panel p { margin: 0; }
+
+  /* Team */
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .member {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px;
+    display: flex; flex-direction: column;
+  }
+  .member-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .avatar {
+    position: relative; overflow: hidden;
+    flex: none; width: 84px; height: 84px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 24px;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line);
+  }
+  /* Photo sits on top of the initials; if it fails to load it is removed and the initials show. */
+  .avatar img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+  }
+  .member:nth-child(1) .avatar { background: var(--crawl); }
+  .member:nth-child(2) .avatar { background: var(--walk); }
+  .member:nth-child(3) .avatar { background: var(--run); }
+  .member h3 { margin: 0; font-size: 19px; }
+  .role { margin: 2px 0 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .member .bio { font-size: 15px; margin: 0 0 16px; }
+  .member h4 {
+    margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);
+  }
+  .member ul { margin: 0 0 16px; padding-left: 20px; font-size: 15px; }
+  .member li { margin-bottom: 4px; }
+  .member .contrib { font-size: 15px; margin: 0 0 16px; }
+  .member .owns {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px;
+  }
+
+  /* Benefits */
+  .benefits { display: grid; gap: 14px; }
+  .benefit {
+    display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 18px 22px;
+  }
+  .benefit h3 { margin: 0; font-size: 17px; }
+  .benefit h3 a { text-decoration: none; }
+  .benefit h3 a:hover { text-decoration: underline; }
+  .benefit .file { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .benefit p { margin: 0; font-size: 15px; }
+
+  /* Novelty */
+  .novelty {
+    background: var(--ink); color: #e6ebf1; border-radius: 10px; padding: 28px 30px;
+  }
+  .novelty h2 { color: #fff; }
+  .novelty p { margin: 0; font-size: 16px; }
+
+  footer {
+    border-top: 1px solid var(--line); background: var(--card);
+  }
+  footer .inner {
+    max-width: 1100px; margin: 0 auto; padding: 22px 24px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    color: var(--muted); font-size: 14px;
+  }
+  footer nav a { margin-left: 16px; }
+  footer nav a:first-child { margin-left: 0; }
+
+  @media (max-width: 900px) {
+    .quick, .team { grid-template-columns: 1fr; }
+    .quick { margin-top: 24px; }
+    .benefit { grid-template-columns: 1fr; gap: 6px; }
+    header.hero h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="inner">
+    <a class="brand" href="index.html">Omnichannel Transformation Toolkit</a>
+    <ul>
+      <li><a href="index.html" aria-current="page">About Us</a></li>
+      <li><a href="roadmap.html">Roadmap</a></li>
+      <li><a href="raci.html">Governance RACI</a></li>
+      <li><a href="dashboard.html">QBR Dashboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="inner">
+    <h1>About Us</h1>
+    <p>A connected decision-support toolkit for retail CTOs and C-suite leaders steering a four-year omnichannel digital transformation: sequence the work, settle who decides, and track progress every quarter.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Quick reference -->
+  <nav class="quick" aria-label="Quick reference">
+    <a class="qcard" href="roadmap.html">
+      <span class="tag">Sequence</span>
+      <h3>Transformation Roadmap</h3>
+      <p>Crawl, Walk, and Run phases with the initiatives to launch, cross-departmental dependencies, and the rationale for each phase.</p>
+      <span class="go">Open roadmap &rarr; <code>roadmap.html</code></span>
+    </a>
+    <a class="qcard" href="raci.html">
+      <span class="tag">Govern</span>
+      <h3>Governance RACI</h3>
+      <p>Seven recurring decisions, each with a single Accountable owner, plus governance checkpoints for every phase.</p>
+      <span class="go">Open RACI &rarr; <code>raci.html</code></span>
+    </a>
+    <a class="qcard" href="dashboard.html">
+      <span class="tag">Track</span>
+      <h3>QBR Dashboard</h3>
+      <p>Eight leading and lagging metrics against target, overall transformation health, and the decisions that need leadership action.</p>
+      <span class="go">Open dashboard &rarr; <code>dashboard.html</code></span>
+    </a>
+  </nav>
+
+  <!-- Audience -->
+  <section id="audience">
+    <h2>Who This Is For</h2>
+    <p class="section-lead">Target audience</p>
+    <div class="panel">
+      <p>Chief Technology Officers (CTOs) and senior retail executives (including CFOs, Chief Data Officers, and EVPs of Store Operations) at national brick-and-mortar retailers tasked with leading a multi-year (4-year) omnichannel digital transformation. Specifically designed for leadership teams competing against digital-native rivals, this resource helps executives sequence foundational technology dependencies (Crawl/Walk/Run), resolve cross-functional governance and P&amp;L trade-offs, and monitor quarterly progress through executive QBR metrics.</p>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team">
+    <h2>The Team</h2>
+    <p class="section-lead">Three practitioners, three connected deliverables.</p>
+    <div class="team">
+
+      <article class="member">
+        <div class="member-head">
+          <div class="avatar"><span aria-hidden="true">AS</span><img src="images/ashish-shukla.jpg" alt="Photo of Ashish Shukla" width="84" height="84" onerror="this.remove()"></div>
+          <div>
+            <h3>Ashish Shukla</h3>
+            <p class="role">Roadmap Sequencer and Site Editor</p>
+          </div>
+        </div>
+        <p class="bio">Ashish Shukla is a Sr. Lead Business Analyst and insurance technology professional with more than 16 years of experience in Property &amp; Casualty insurance, specializing in personal lines. Based in Tampa, Florida, he has built his career at the intersection of insurance, business strategy, and technology, helping organizations translate complex business challenges into effective digital solutions.</p>
+        <h4>Specific contribution</h4>
+        <p class="contrib">For this project, he evaluated multiple digital transformation cases before leading the selection of Walmart, curating the core omnichannel and supply chain initiatives, sequencing them across Crawl, Walk, and Run phases with explicit dependency logic, and authoring the phase-level rationales.</p>
+        <p class="owns">Deliverable: <a href="roadmap.html">Transformation Roadmap</a></p>
+      </article>
+
+      <article class="member">
+        <div class="member-head">
+          <div class="avatar"><span aria-hidden="true">RC</span><img src="images/ron-capute.png" alt="Photo of Ronald Capute" width="84" height="84" onerror="this.remove()"></div>
+          <div>
+            <h3>Ronald Capute</h3>
+            <p class="role">Governance Designer</p>
+          </div>
+        </div>
+        <p class="bio">Ron works as a Six Sigma Quality and Technology Leader for a major American electric power and energy infrastructure company headquartered in Juno Beach, Florida. He has worked in many areas in IT over the years, including software development, project management, data analysis, and lean six sigma practices. He is pursuing an MS in AI in Business and Digital Transformation. His goal is to continue to improve the quality and delivery enablement programs at his company and to use appropriate AI solutions in the processes.</p>
+        <h4>Specific contribution</h4>
+        <ul>
+          <li>Selected the seven recurring governance decisions</li>
+          <li>Identified stakeholder roles</li>
+          <li>Determined the decision-making authority for the stakeholders</li>
+          <li>Created the RACI chart</li>
+          <li>Provided rationalization for the stakeholders that are accountable in the process</li>
+          <li>Determined the governance checkpoints for the Crawl, Walk, and Run phases</li>
+        </ul>
+        <p class="owns">Deliverable: <a href="raci.html">Governance RACI</a></p>
+      </article>
+
+      <article class="member">
+        <div class="member-head">
+          <div class="avatar"><span aria-hidden="true">CJ</span><img src="images/cory-Johann.png" alt="Photo of Cory Johann" width="84" height="84" onerror="this.remove()"></div>
+          <div>
+            <h3>Cory Johann</h3>
+            <p class="role">Dashboard Designer</p>
+          </div>
+        </div>
+        <p class="bio">Cory works as an IT Operations and Security Specialist for an energy insurance company in Tampa, Florida. He is pursuing a degree in AI and Business Analytics and has spent the past year working with AI pipelines and projects in Databricks. His goal is to become a leader in his industry and help businesses use AI to improve profitability while remaining protected from cybersecurity threats.</p>
+        <h4>Specific contribution</h4>
+        <ul>
+          <li>Selected the eight dashboard metrics</li>
+          <li>Assigned a target to each metric</li>
+          <li>Organized the metrics into Crawl, Walk, and Run phases</li>
+          <li>Distinguished leading and lagging indicators</li>
+          <li>Designed the one-page dashboard layout</li>
+          <li>Compared current performance with targets</li>
+          <li>Displayed overall transformation health</li>
+          <li>Integrated Ronald's G3, G6, and G7 governance decisions into the dashboard</li>
+          <li>Connected performance results to leadership decisions</li>
+        </ul>
+        <p class="owns">Deliverable: <a href="dashboard.html">QBR Dashboard</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits">
+    <h2>Benefits to the Audience</h2>
+    <p class="section-lead">How each page helps leadership act.</p>
+    <div class="benefits">
+      <div class="benefit">
+        <h3><a href="roadmap.html">Sequence &amp; Align Execution</a><span class="file">roadmap.html</span></h3>
+        <p>Senior leadership and department heads can review the Crawl/Walk/Run transformation roadmap to see which initiatives to launch, trace cross-departmental dependencies, and understand the strategic rationale behind each phase.</p>
+      </div>
+      <div class="benefit">
+        <h3><a href="raci.html">Accelerate Governance Decisions</a><span class="file">raci.html</span></h3>
+        <p>C-suite officers and business unit leaders can use the governance RACI matrix to clarify decision rights, pinpointing the single Accountable owner for recurring funding, data, and architecture trade-offs so execution obstacles are cleared quickly.</p>
+      </div>
+      <div class="benefit">
+        <h3><a href="dashboard.html">Track Progress in 10 Minutes</a><span class="file">dashboard.html</span></h3>
+        <p>The QBR dashboard serves as a single source of truth for executive reviews, combining leading and lagging indicators to show whether the transformation is on track, at risk, or off track, and highlighting which decisions require immediate leadership action.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Novelty -->
+  <section id="novelty" class="novelty">
+    <h2>What Makes This Different</h2>
+    <p>Unlike static transformation case summaries, our site functions as a connected decision-support toolkit built for retail CTOs and C-suite leaders navigating multi-year omnichannel catch-up. Our team applied real-world practitioner judgment across enterprise architecture, Lean Six Sigma quality governance, and AI security operations to close the gap between strategy and execution. Ashish Shukla structured the 4-year transformation into dependency-gated Crawl, Walk, and Run phases, preventing downstream [e.g., AI/omnichannel initiative] investments from outrunning foundational [e.g., cloud/data platform] readiness. Drawing on his Lean Six Sigma and energy infrastructure background, Ronald Capute designed a seven-decision RACI matrix with single-point Accountable owners and phase-specific governance checkpoints to eliminate cross-departmental deadlocks. Finally, Cory Johann, applying his IT operations, cybersecurity, and Databricks AI pipeline expertise, built a one-page QBR dashboard that separates leading from lagging indicators and directly links off-track metrics to Ronald's G3, G6, and G7 governance decisions, giving executives a clear action trigger in under ten minutes.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <span>Retail Omnichannel Transformation Toolkit</span>
+    <nav aria-label="Footer">
+      <a href="index.html">About Us</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="raci.html">Governance RACI</a>
+      <a href="dashboard.html">QBR Dashboard</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
